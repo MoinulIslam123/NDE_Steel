@@ -1,0 +1,180 @@
+<div class="bg-gray-50 min-h-screen font-sans">
+  <!-- ================= HERO ================= -->
+  <section
+    class="relative overflow-hidden py-24 text-white"
+    style="background: linear-gradient(135deg, #0a2463, #071a48)"
+  >
+    <span
+      class="absolute w-72 h-72 bg-[#0a8033]/25 rounded-full top-[-80px] left-[-80px] animate-float"
+    ></span>
+    <span
+      class="absolute w-96 h-96 bg-white/10 rounded-full bottom-[-120px] right-[-120px] animate-float-delay"
+    ></span>
+
+    <div class="container mx-auto text-center relative z-10 reveal">
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-3 animate-fade-up">
+        Our Services
+      </h1>
+      <p class="text-lg opacity-90 animate-fade-up delay-100">
+        Sourcing, import, and supply of certified cotton and sustainable fibers,
+        from enquiry to delivery
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= MAIN SERVICES ================= -->
+  <section class="max-w-6xl mx-auto py-20 px-6 reveal">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-[#0a2463]">
+        What We Offer
+      </h2>
+      <p class="text-gray-500 mt-2 max-w-2xl mx-auto">
+        The right cotton and fibers to add value to your product
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <div
+        *ngFor="let service of mainServices"
+        class="group relative bg-white p-8 rounded-2xl border border-gray-200 hover:border-[#0a8033] hover:shadow-xl hover:-translate-y-2 transition duration-500 reveal"
+      >
+        <div
+          class="w-16 h-16 rounded-full flex items-center justify-center mb-4 text-white text-2xl font-bold"
+          style="background: linear-gradient(135deg, #0a2463, #1a4bb0)"
+        >
+          <span class="material-icons text-2xl">{{ service.icon }}</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-semibold text-[#0a2463] mb-2">
+          {{ service.title }}
+        </h3>
+        <p class="text-gray-600 leading-relaxed">{{ service.desc }}</p>
+        <span
+          class="absolute bottom-0 left-8 right-8 h-1 rounded-t-full bg-[#0a8033] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"
+        ></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADDITIONAL SERVICES ================= -->
+  <section class="bg-gray-100 py-20 reveal">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0a2463]">
+          Additional Services
+        </h2>
+        <p class="text-gray-500 max-w-2xl mx-auto">
+          Extra help so your fiber choices are the right ones
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div
+          *ngFor="let service of additionalServices"
+          class="group relative bg-white p-8 rounded-2xl border border-gray-200 text-center hover:border-[#0a8033] hover:shadow-xl hover:-translate-y-2 transition duration-500 reveal"
+        >
+          <div
+            class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-xl"
+            style="background: linear-gradient(135deg, #0a8033, #0a2463)"
+          >
+            <span class="material-icons text-xl">{{ service.icon }}</span>
+          </div>
+          <h3 class="text-lg font-semibold text-[#0a2463] mb-2">
+            {{ service.title }}
+          </h3>
+          <p class="text-gray-600 text-sm">{{ service.desc }}</p>
+          <span
+            class="absolute bottom-0 left-8 right-8 h-1 rounded-t-full bg-[#0a8033] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"
+          ></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICE PROCESS ================= -->
+  <section class="max-w-6xl mx-auto py-20 px-6 text-center reveal">
+    <h2 class="text-3xl md:text-4xl font-bold text-[#0a2463] mb-4">
+      Our Service Process
+    </h2>
+    <p class="text-gray-500 mb-16 max-w-2xl mx-auto">
+      A clear path from your requirement to material at your mill
+    </p>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div *ngFor="let step of processSteps" class="relative reveal">
+        <div
+          class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold text-xl shadow-lg"
+          style="background: linear-gradient(135deg, #0a2463, #0a8033)"
+        >
+          {{ step.id }}
+        </div>
+        <h4 class="font-bold text-[#0a2463]">{{ step.title }}</h4>
+        <p class="text-xs text-gray-500 mt-1">{{ step.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE OUR SERVICES ================= -->
+  <section
+    class="relative py-20 text-white text-center reveal bg-cover bg-center"
+    style="
+      background-image:
+        linear-gradient(rgba(10, 36, 99, 0.92), rgba(10, 36, 99, 0.92)),
+        url(assets/service.jpeg);
+    "
+  >
+    <div class="max-w-5xl mx-auto text-center mb-8 px-6">
+      <h2 class="text-3xl md:text-4xl font-bold">Why Choose Our Services?</h2>
+      <p class="text-white/80 mt-2">
+        Dependable, transparent, and customer-focused service for every order
+      </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 text-center px-6">
+      <div
+        class="reveal bg-white/10 p-8 rounded-2xl border border-white/10 hover:bg-white/20 hover:border-[#34d67a]/60 hover:-translate-y-2 transition duration-500"
+      >
+        <h4 class="font-bold text-lg text-[#4ade80]">ICA Member</h4>
+        <p class="text-sm opacity-90 mt-2">
+          Member of the International Cotton Association (Agent Plus, 2026),
+          committed to safe trading
+        </p>
+      </div>
+
+      <div
+        class="reveal bg-white/10 p-8 rounded-2xl border border-white/10 hover:bg-white/20 hover:border-[#34d67a]/60 hover:-translate-y-2 transition duration-500"
+      >
+        <h4 class="font-bold text-lg text-[#4ade80]">Matched to Your Needs</h4>
+        <p class="text-sm opacity-90 mt-2">
+          Fibers and cotton programs chosen for your product, backed by
+          technical service
+        </p>
+      </div>
+
+      <div
+        class="reveal bg-white/10 p-8 rounded-2xl border border-white/10 hover:bg-white/20 hover:border-[#34d67a]/60 hover:-translate-y-2 transition duration-500"
+      >
+        <h4 class="font-bold text-lg text-[#4ade80]">One Point of Contact</h4>
+        <p class="text-sm opacity-90 mt-2">
+          A single team from enquiry through import to delivery
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA / FOOTER ================= -->
+  <footer class="py-20 text-center bg-gray-50 reveal">
+    <h2 class="text-3xl md:text-4xl font-bold text-[#0a2463] mb-4">
+      Ready to Get Started?
+    </h2>
+    <p class="text-gray-600 mb-8 max-w-xl mx-auto">
+      Tell us the cotton program or fiber you need and we will send you options,
+      pricing, and lead times
+    </p>
+    <button
+      routerLink="/contact"
+      class="bg-[#0a8033] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#086a2a] transition transform hover:-translate-y-1 shadow-lg"
+    >
+      Contact Our Team
+    </button>
+  </footer>
+</div>

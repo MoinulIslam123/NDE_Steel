@@ -1,0 +1,226 @@
+<!-- ============================================================= -->
+<!-- FAQ SECTION -->
+<!-- ============================================================= -->
+<section id="faq" class="faq-bg relative reveal py-24 md:py-32 overflow-hidden">
+  <!-- Background decoration -->
+  <div
+    class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#0a2463]/[0.06] blur-2xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute -bottom-40 -right-32 w-[28rem] h-[28rem] rounded-full bg-[#0a8033]/[0.08] blur-2xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container mx-auto px-5 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20 items-start">
+      <!-- ========================================================= -->
+      <!-- LEFT: INTRO + CONTACT CARD -->
+      <!-- ========================================================= -->
+      <div class="reveal lg:sticky lg:top-28">
+        <div
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0a8033]/10 text-[#0a8033] text-xs font-bold tracking-[0.16em] uppercase mb-5"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0a8033]"></span>
+          Help Center
+        </div>
+
+        <h2
+          class="faq-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0a2463] leading-[1.08]"
+        >
+          Frequently Asked Questions
+        </h2>
+
+        <div class="faq-stitch mt-6 w-40" aria-hidden="true"></div>
+
+        <p
+          class="mt-6 text-gray-600 text-base md:text-lg leading-relaxed max-w-md"
+        >
+          Find answers to common questions about our Textile and textile
+          machinery, equipment, spare parts and sourcing services.
+        </p>
+
+        <!-- Search -->
+        <div class="relative mt-8 max-w-md">
+          <svg
+            viewBox="0 0 24 24"
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 20.5 20.5"
+            />
+          </svg>
+          <input
+            type="search"
+            [value]="query"
+            (input)="query = $any($event.target).value"
+            placeholder="Search questions..."
+            aria-label="Search questions"
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-gray-200 shadow-sm text-sm sm:text-base focus:outline-none focus:border-[#0a8033] focus:ring-2 focus:ring-[#0a8033]/25 transition"
+          />
+        </div>
+
+        <!-- Contact card -->
+        <div
+          class="relative overflow-hidden rounded-3xl mt-10 p-7 text-white shadow-2xl max-w-md"
+          style="
+            background: linear-gradient(150deg, #0d2b73, #0a2463 60%, #061640);
+          "
+        >
+          <span
+            class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-[#0a8033]/30 blur-2xl"
+            aria-hidden="true"
+          ></span>
+          <span
+            class="absolute -left-16 -bottom-16 w-40 h-40 rounded-full border border-white/10"
+            aria-hidden="true"
+          ></span>
+
+          <div class="relative">
+            <span
+              class="w-12 h-12 rounded-2xl bg-white/10 ring-1 ring-white/20 text-[#6ee7a0] flex items-center justify-center mb-4"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 5h16v11H10l-6 4z" />
+              </svg>
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold">Still have questions?</h3>
+            <p class="mt-2 text-sm text-white/70 leading-relaxed">
+              Our team is ready to discuss your machinery and equipment
+              requirements.
+            </p>
+            <a
+              routerLink="/contact"
+              class="mt-6 inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-[#0a8033] text-white text-sm font-semibold shadow-lg shadow-black/20 hover:bg-[#0c963d] hover:-translate-y-0.5 transition-all duration-300"
+            >
+              Contact Us
+              <svg
+                viewBox="0 0 24 24"
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- RIGHT: FAQ LIST -->
+      <!-- ========================================================= -->
+      <div class="reveal">
+        <div
+          class="flex items-center justify-between mb-5 text-sm text-gray-500"
+        >
+          <span>
+            {{ filteredFaqs.length }}
+            {{ filteredFaqs.length === 1 ? "question" : "questions" }}
+          </span>
+          <button
+            *ngIf="query"
+            type="button"
+            (click)="query = ''"
+            class="font-semibold text-[#0a8033] hover:underline"
+          >
+            Clear search
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <details
+            *ngFor="let faq of filteredFaqs; let i = index"
+            name="faq"
+            [open]="i === 0 && !query"
+            class="faq-item group bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-lg hover:border-[#0a8033]/40 open:border-[#0a8033] open:shadow-xl transition-all duration-300"
+          >
+            <summary
+              class="flex items-start gap-4 cursor-pointer list-none p-5 sm:p-6 select-none"
+            >
+              <!-- Number -->
+              <span
+                class="flex-shrink-0 w-9 h-9 rounded-xl bg-[#0a2463]/5 text-[#0a2463] flex items-center justify-center text-xs font-bold group-hover:bg-[#0a8033]/10 group-open:bg-[#0a8033] group-open:text-white transition-all duration-300"
+              >
+                {{ i + 1 | number: "2.0" }}
+              </span>
+
+              <!-- Question -->
+              <span
+                class="flex-1 pt-1.5 text-base sm:text-lg font-bold text-gray-800 group-open:text-[#0a2463] leading-snug transition-colors"
+              >
+                {{ faq.question }}
+              </span>
+
+              <!-- Chevron -->
+              <span
+                class="flex-shrink-0 w-9 h-9 rounded-full border border-gray-200 text-[#0a2463] flex items-center justify-center group-open:rotate-180 group-open:bg-[#0a2463] group-open:text-white group-open:border-[#0a2463] transition-all duration-300"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+
+            <div class="faq-answer px-5 sm:px-6 pb-6">
+              <div
+                class="ml-0 sm:ml-[3.25rem] border-l-4 border-[#0a8033] pl-5"
+              >
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {{ faq.answer }}
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- No results -->
+        <div
+          *ngIf="!filteredFaqs.length"
+          class="text-center bg-white border border-dashed border-gray-300 rounded-2xl px-6 py-12"
+        >
+          <p class="font-semibold text-[#0a2463] text-lg">
+            No matching questions
+          </p>
+          <p class="text-gray-500 text-sm mt-1">
+            Try a different word, or ask our team directly.
+          </p>
+          <a
+            routerLink="/contact"
+            class="inline-block mt-5 px-6 py-2.5 rounded-full bg-[#0a8033] text-white text-sm font-semibold hover:bg-[#0c963d] transition"
+          >
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,117 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="achievement-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our record
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Our
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Achievements
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= IMAGE ================= -->
+<section
+  id="achievement"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-16 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-5xl px-6 lg:px-10">
+    <figure
+      class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-2xl shadow-slate-900/10 sm:p-4"
+    >
+      <button
+        type="button"
+        (click)="openZoom()"
+        class="block w-full cursor-zoom-in overflow-hidden rounded-2xl"
+        aria-label="View achievement image full screen"
+      >
+        <img
+          [src]="image"
+          [alt]="imageAlt"
+          loading="lazy"
+          class="h-auto w-full object-contain transition duration-700 group-hover:scale-[1.02]"
+        />
+      </button>
+
+      <span
+        class="pointer-events-none absolute right-6 top-6 inline-flex items-center gap-2 rounded-full bg-[#0b2038]/80 px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-white opacity-0 backdrop-blur transition duration-300 group-hover:opacity-100"
+      >
+        Click to zoom
+      </span>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ZOOM VIEW ================= -->
+@if (zoomed()) {
+  <div
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-[#060f1c]/90 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Achievement image"
+    (click)="closeZoom()"
+  >
+    <button
+      type="button"
+      (click)="closeZoom()"
+      aria-label="Close"
+      class="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+    >
+      <svg
+        class="h-5 w-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 6l12 12M18 6L6 18"
+        />
+      </svg>
+    </button>
+    <img
+      [src]="image"
+      [alt]="imageAlt"
+      class="max-h-full max-w-full rounded-xl object-contain shadow-2xl"
+      (click)="$event.stopPropagation()"
+    />
+  </div>
+}

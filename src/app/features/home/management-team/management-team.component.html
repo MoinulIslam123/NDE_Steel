@@ -1,0 +1,142 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="management-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      The people behind NDESSL
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Management
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Team
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section
+  id="equipments"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-14 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Tabs -->
+    <div
+      role="tablist"
+      aria-label="Management team"
+      class="mb-14 flex flex-wrap justify-center gap-3"
+    >
+      @for (t of tabs; track t.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeTab() === t.id"
+          (click)="select(t.id)"
+          class="rounded-lg border px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300"
+          [class]="
+            activeTab() === t.id
+              ? 'border-transparent bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-900/20'
+              : 'border-slate-300 bg-white text-[#0e2a47] hover:border-sky-300 hover:text-[#006ebc]'
+          "
+        >
+          {{ t.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Panels -->
+    @for (t of tabs; track t.id) {
+      @if (activeTab() === t.id) {
+        <div role="tabpanel" class="space-y-14">
+          @for (g of t.groups; track $index) {
+            <div>
+              @if (g.title) {
+                <div
+                  class="reveal mb-8 flex flex-col items-center gap-3 text-center"
+                >
+                  <h2
+                    class="font-['Zen_Antique_Soft',serif] text-2xl font-bold sm:text-3xl"
+                  >
+                    {{ g.title }}
+                  </h2>
+                  <div
+                    class="h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+                  ></div>
+                </div>
+              }
+
+              <div class="flex flex-wrap justify-center gap-6">
+                @for (m of g.members; track m.name) {
+                  <article
+                    class="reveal group w-full max-w-xs overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/5 transition duration-500 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/15 sm:w-72"
+                  >
+                    <div
+                      class="relative aspect-[4/5] overflow-hidden bg-slate-100"
+                    >
+                      <img
+                        [src]="m.photo"
+                        [alt]="m.name + ', ' + m.role"
+                        loading="lazy"
+                        class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0b2038]/60 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100"
+                      ></div>
+                    </div>
+
+                    <div class="relative px-5 pb-6 pt-5 text-center">
+                      <span
+                        class="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+                      ></span>
+                      <h3
+                        class="font-['Zen_Antique_Soft',serif] text-lg font-bold leading-snug"
+                      >
+                        {{ m.name }}
+                      </h3>
+                      <p
+                        class="mt-1.5 text-xs font-semibold uppercase leading-relaxed tracking-wider text-[#006ebc]"
+                      >
+                        {{ m.role }}
+                      </p>
+                    </div>
+                  </article>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</section>

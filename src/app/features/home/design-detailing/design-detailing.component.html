@@ -1,0 +1,170 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="design-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our services
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Design &amp;
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Detailing
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<section
+  id="design-detailing"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-14 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl space-y-20 px-6 lg:px-10">
+    <!-- Design -->
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <figure
+        class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-2xl shadow-slate-900/10"
+      >
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+          <img
+            [src]="designImage"
+            [alt]="designImageAlt"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+        </div>
+      </figure>
+
+      <div class="reveal">
+        <div
+          class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 shadow-lg shadow-sky-900/20"
+        >
+          <svg
+            class="h-6 w-6 text-white"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4zM14 7l3 3"
+            />
+          </svg>
+        </div>
+        <h2
+          class="font-['Zen_Antique_Soft',serif] text-3xl font-bold sm:text-4xl"
+        >
+          Design
+        </h2>
+        <div
+          class="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+
+        @for (p of designParagraphs; track p) {
+          <p class="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+            {{ p }}
+          </p>
+        }
+
+        <!-- Codes -->
+        <p
+          class="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#006ebc]"
+        >
+          Design and building codes
+        </p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          @for (c of codes; track c) {
+            <li
+              class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0e2a47] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:text-[#006ebc]"
+            >
+              {{ c }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Software -->
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div class="reveal order-2 lg:order-1">
+        <div
+          class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-900/20"
+        >
+          <svg
+            class="h-6 w-6 text-white"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8 20h8M12 16v4"
+            />
+          </svg>
+        </div>
+        <h2
+          class="font-['Zen_Antique_Soft',serif] text-3xl font-bold sm:text-4xl"
+        >
+          Software We Use
+        </h2>
+        <div
+          class="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+        <p class="mt-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          {{ software }}
+        </p>
+      </div>
+
+      <figure
+        class="reveal group relative order-1 overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-2xl shadow-slate-900/10 lg:order-2"
+      >
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+          <img
+            [src]="softwareImage"
+            [alt]="softwareImageAlt"
+            loading="lazy"
+            class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-move 5s ease infinite;
+}
+
+#bannar-container {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.com/svgjs' width='1440' height='560' preserveAspectRatio='none' viewBox='0 0 1440 560'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1046%26quot%3b)' fill='none'%3e%3crect width='1440' height='560' x='0' y='0' fill='%230e2a47'%3e%3c/rect%3e%3cpath d='M253.46467227800196 469.4083081018833L277.26324183242696 619.6665626732331 427.5214964037767 595.8679931188082 403.7229268493518 445.6097385474583z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float2'%3e%3c/path%3e%3cpath d='M1441.1712210844325 230.44047305018736L1289.4413934205784 243.71511288951672 1302.7160332599078 395.4449405533709 1454.445860923762 382.1703007140415z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float2'%3e%3c/path%3e%3cpath d='M860.5295094610693 533.0836352675996L930.1956118166457 593.6434541206498 990.755430669696 523.9773517650735 921.0893283141196 463.4175329120232z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float3'%3e%3c/path%3e%3cpath d='M269.7855411656286 103.66025522603786L184.68315668521666 165.49075678572055 246.51365824489937 250.59314126613248 331.61604272531133 188.76263970644982z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float3'%3e%3c/path%3e%3cpath d='M1479.0644258602065 178.94243572405895L1434.8612674215917 42.89910270638467 1298.8179344039174 87.10226114499952 1343.0210928425322 223.1455941626738z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float1'%3e%3c/path%3e%3cpath d='M1034.4547076462454 90.48853413271999L1198.1464760972199 119.35180943050943 1227.0097513950095-44.33995902046513 1063.3179829440348-73.20323431825457z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float1'%3e%3c/path%3e%3cpath d='M726.2842904557901 400.7731325952135L630.1897051208528 263.53584209041276 492.95241461605207 359.63042742535015 589.0469999509894 496.8677179301509z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float1'%3e%3c/path%3e%3cpath d='M560.4214977265641 434.62146242578234L714.8425888237413 445.41963702304633 725.6407634210053 290.99854592586917 571.219672323828 280.2003713286051z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float2'%3e%3c/path%3e%3cpath d='M818.496094216676 409.4839084340278L749.8305173718375 463.13133665869265 803.4779455965023 531.7969135035312 872.1435224413409 478.1494852788664z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float2'%3e%3c/path%3e%3cpath d='M1530.5730546177501 340.158157363922L1466.9310530527328 229.926977157934 1356.699872846745 293.56897872295133 1420.341874411762 403.80015892893925z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float1'%3e%3c/path%3e%3cpath d='M1022.2539954562042 248.30757644245645L1138.3109733389404 167.04360566712688 1057.047002563611 50.986627784390606 940.9900246808746 132.25059855972017z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float3'%3e%3c/path%3e%3cpath d='M912.8679834115508 510.99956956662714L849.9259847228926 406.2464925709603 745.1729077272258 469.18849125961844 808.114906415884 573.9415682552852z' fill='rgba(28%2c 83%2c 142%2c 0.4)' class='triangle-float2'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1046'%3e%3crect width='1440' height='560' fill='white'%3e%3c/rect%3e%3c/mask%3e%3cstyle%3e %40keyframes float1 %7b 0%25%7btransform: translate(0%2c 0)%7d 50%25%7btransform: translate(-10px%2c 0)%7d 100%25%7btransform: translate(0%2c 0)%7d %7d .triangle-float1 %7b animation: float1 5s infinite%3b %7d %40keyframes float2 %7b 0%25%7btransform: translate(0%2c 0)%7d 50%25%7btransform: translate(-5px%2c -5px)%7d 100%25%7btransform: translate(0%2c 0)%7d %7d .triangle-float2 %7b animation: float2 4s infinite%3b %7d %40keyframes float3 %7b 0%25%7btransform: translate(0%2c 0)%7d 50%25%7btransform: translate(0%2c -10px)%7d 100%25%7btransform: translate(0%2c 0)%7d %7d .triangle-float3 %7b animation: float3 6s infinite%3b %7d %3c/style%3e%3c/defs%3e%3c/svg%3e");
+}
+
+/* Soft vignette so text stays crisp over the triangles */
+#bannar-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(14, 42, 71, 0) 0%,
+      rgba(5, 14, 28, 0.55) 100%
+    ),
+    linear-gradient(to bottom, rgba(5, 14, 28, 0.2), rgba(5, 14, 28, 0.6));
+}
+
+/* Fade the marquee edges */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient {
+    animation: none;
+  }
+}

@@ -1,0 +1,168 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="cutting-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our factory
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Cutting
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Section
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= MACHINES ================= -->
+<section
+  id="cutting-section"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-14 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Tabs -->
+    <div
+      role="tablist"
+      aria-label="Cutting machines"
+      class="mb-12 flex flex-wrap justify-center gap-3"
+    >
+      @for (m of machines; track m.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeId() === m.id"
+          (click)="select(m.id)"
+          class="rounded-lg border px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-300 sm:text-sm"
+          [class]="
+            activeId() === m.id
+              ? 'border-transparent bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg shadow-sky-900/20'
+              : 'border-slate-300 bg-white text-[#0e2a47] hover:border-sky-300 hover:text-[#006ebc]'
+          "
+        >
+          {{ m.tab }}
+        </button>
+      }
+    </div>
+
+    <!-- Panel (re-created on tab change so the fade-up replays) -->
+    @for (m of [active()]; track m.id) {
+      <div
+        role="tabpanel"
+        class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16"
+      >
+        <!-- Specs -->
+        <div class="reveal lg:col-span-7">
+          <p
+            class="text-xs font-semibold uppercase tracking-[0.2em] text-[#006ebc]"
+          >
+            Specifications
+          </p>
+          <h2
+            class="mt-3 font-['Zen_Antique_Soft',serif] text-3xl font-bold leading-tight sm:text-4xl"
+          >
+            {{ m.title }}
+          </h2>
+          <div
+            class="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+          ></div>
+
+          <dl
+            class="mt-8 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/5"
+          >
+            @for (s of m.specs; track s.label; let i = $index) {
+              <div
+                class="group grid gap-1 border-l-4 border-transparent px-6 py-4 transition duration-300 hover:border-amber-400 hover:bg-sky-50/60 sm:grid-cols-5 sm:items-center sm:gap-4"
+                [class]="i % 2 === 0 ? 'bg-slate-50/70' : 'bg-white'"
+              >
+                <dt
+                  class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 sm:col-span-2"
+                >
+                  {{ s.label }}
+                </dt>
+                <dd
+                  class="font-['Zen_Antique_Soft',serif] text-base font-bold text-[#0e2a47] sm:col-span-3 sm:text-lg"
+                >
+                  {{ s.value }}
+                </dd>
+              </div>
+            }
+          </dl>
+        </div>
+
+        <!-- Photo -->
+        <div
+          class="reveal relative lg:sticky lg:top-40 lg:col-span-5"
+          [style.animationDelay.ms]="120"
+        >
+          <span
+            aria-hidden="true"
+            class="absolute -bottom-4 -right-4 h-full w-full rounded-3xl border-2 border-amber-400/70"
+          ></span>
+          <figure
+            class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-[#0b2038] shadow-2xl shadow-slate-900/15"
+          >
+            <div class="relative h-80 w-full overflow-hidden sm:h-96">
+              <!-- blurred backdrop fills the frame -->
+              <img
+                [src]="m.image"
+                alt=""
+                aria-hidden="true"
+                class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-b from-[#0b2038]/10 via-transparent to-[#0b2038]/60"
+              ></div>
+
+              <!-- sharp image -->
+              <img
+                [src]="m.image"
+                [alt]="m.title"
+                loading="lazy"
+                class="absolute inset-0 m-auto h-[82%] w-auto max-w-[88%] rounded-xl object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20"
+              />
+            </div>
+            <figcaption
+              class="border-t border-white/10 bg-[#0b2038] px-5 py-4 text-center"
+            >
+              <span
+                class="font-['Zen_Antique_Soft',serif] text-base font-bold text-white"
+                >{{ m.tab }}</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    }
+  </div>
+</section>

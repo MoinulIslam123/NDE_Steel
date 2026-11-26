@@ -1,0 +1,189 @@
+<section
+  id="bannar-container"
+  class="relative isolate flex min-h-screen flex-col overflow-hidden text-white"
+>
+  <!-- Ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-0 h-[28rem] w-[28rem] rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-24 h-[26rem] w-[26rem] rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <!-- Decorative corner image -->
+  <img
+    id="sideimage1"
+    src="assets/img/sami1.png"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-16 left-0 -z-0 hidden w-40 opacity-80 md:block lg:w-56"
+  />
+
+  <!-- Hero -->
+  <div
+    class="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10"
+  >
+    <!-- Left: content -->
+    <div id="banner1" class="flex flex-col items-start">
+      <img
+        src="assets/img/art - Copy1.png"
+        alt="NDE Steel Structures"
+        class="mb-8 h-16 w-auto object-contain drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)] md:h-20"
+      />
+
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+      >
+        <span
+          class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
+        ></span>
+        {{ companyName }}
+      </span>
+
+      <h1
+        class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl"
+      >
+        Excellence in
+        <span
+          class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+        >
+          Structural Steel
+        </span>
+        Engineering
+      </h1>
+
+      <p
+        class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+      >
+        Bangladesh's highest production capacity, backed by the most experienced
+        design team and the strictest quality control.
+      </p>
+
+      <!-- Stats -->
+      <dl class="mt-9 grid w-full max-w-xl grid-cols-3 gap-3">
+        @for (s of stats; track s.label) {
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:bg-white/10"
+          >
+            <dt class="text-[11px] uppercase tracking-wider text-slate-400">
+              {{ s.label }}
+            </dt>
+            <dd class="mt-1 text-xl font-bold text-white sm:text-2xl">
+              {{ s.value }}
+              <span
+                class="block text-[11px] font-medium text-sky-200 sm:inline sm:text-xs"
+                >{{ s.unit }}</span
+              >
+            </dd>
+          </div>
+        }
+      </dl>
+
+      <!-- CTAs -->
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a
+          [attr.href]="'tel:' + primaryPhone"
+          class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-blue-600 px-7 py-3 text-sm font-semibold shadow-lg shadow-sky-900/40 transition duration-300 hover:-translate-y-0.5 hover:shadow-sky-500/40"
+        >
+          Call us now
+          <span
+            class="transition-transform duration-300 group-hover:translate-x-1"
+            >→</span
+          >
+        </a>
+        <a
+          [attr.href]="'tel:' + galvanizePhone"
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-3 text-sm font-semibold backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-amber-200/50 hover:bg-white/10"
+        >
+          Galvanizing inquiry
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: video -->
+    <div id="banner2" class="relative">
+      <!-- glow behind video -->
+      <div
+        aria-hidden="true"
+        class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-sky-500/40 via-transparent to-amber-300/30 blur-2xl"
+      ></div>
+
+      <div
+        class="relative overflow-hidden rounded-3xl border border-white/15 bg-slate-900/60 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl"
+      >
+        <video
+          #bannerVideo
+          class="relative z-10 aspect-video w-full rounded-2xl object-cover"
+          controls
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+        >
+          <source
+            src="assets/img/video/NDE 12-11-17 (High Quality).mp4"
+            type="video/mp4"
+          />
+        </video>
+
+        <span
+          class="pointer-events-none absolute left-5 top-5 z-20 inline-flex items-center gap-2 rounded-full bg-black/50 px-3 py-1 text-[11px] font-medium uppercase tracking-widest backdrop-blur"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+          Company film
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div
+    class="relative z-10 border-y border-white/10 bg-black/25 backdrop-blur-xl"
+  >
+    <div class="marquee-mask overflow-hidden whitespace-nowrap py-3.5">
+      <div
+        class="flex w-max animate-marquee motion-reduce:animate-none hover:[animation-play-state:paused]"
+      >
+        @for (copy of copies; track copy) {
+          <ul
+            class="flex shrink-0 items-center gap-12 pr-12 text-sm font-semibold tracking-wide text-slate-100"
+            [attr.aria-hidden]="copy === 1"
+          >
+            <li>
+              <span class="font-extrabold text-sky-300">{{
+                companyName.charAt(0)
+              }}</span
+              >{{ companyName.slice(1) }}
+            </li>
+
+            @for (s of slogans; track s.first) {
+              <li class="flex items-center gap-3">
+                <span class="text-amber-300">◆</span>
+                <span>
+                  <span class="font-extrabold text-sky-300">{{ s.first }}</span
+                  >{{ s.rest }}
+                </span>
+              </li>
+            }
+
+            @for (c of contacts; track c.label) {
+              <li class="flex items-center gap-3">
+                <span class="text-amber-300">◆</span>
+                <span>{{ c.label }} : {{ c.numbers.join(", ") }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+
+  <p
+    class="relative z-10 px-6 py-2 text-center text-[10px] tracking-wider text-white/50"
+  >
+    Developed by - Moinul Islam
+  </p>
+</section>

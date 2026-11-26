@@ -1,0 +1,123 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="why-peb-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Pre-Engineered Buildings
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Why
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        PEB?
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= ADVANTAGES ================= -->
+<section
+  id="why-peb"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-16 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-6 md:grid-cols-2">
+      @for (a of advantages; track a.title; let i = $index) {
+        <article
+          class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-7 shadow-lg shadow-slate-900/5 backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-8"
+        >
+          <!-- big faded number -->
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute -right-2 -top-4 font-['Zen_Antique_Soft',serif] text-8xl font-extrabold text-sky-100 transition duration-500 group-hover:text-sky-200"
+          >
+            0{{ i + 1 }}
+          </span>
+
+          <div
+            class="relative mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-sm font-extrabold text-white shadow-lg shadow-sky-900/20"
+          >
+            {{ i + 1 }}
+          </div>
+          <h2
+            class="relative font-['Zen_Antique_Soft',serif] text-xl font-bold sm:text-2xl"
+          >
+            {{ a.title }}
+          </h2>
+          <p
+            class="relative mt-3 text-sm leading-relaxed text-slate-600 sm:text-base"
+          >
+            {{ a.text }}
+          </p>
+        </article>
+      }
+    </div>
+
+    <!-- Photos -->
+    <div class="mt-16">
+      <div class="reveal mb-8 flex flex-col items-start gap-3">
+        <h2 class="font-['Zen_Antique_Soft',serif] text-3xl font-bold">
+          PEB
+          <span
+            class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent"
+          >
+            in action
+          </span>
+        </h2>
+        <div
+          class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (p of photos; track p.src) {
+          <figure
+            class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/5 transition duration-500 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/15"
+          >
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                [src]="p.src"
+                [alt]="p.alt"
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+              />
+            </div>
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b2038]/50 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100"
+            ></div>
+          </figure>
+        }
+      </div>
+    </div>
+  </div>
+</section>

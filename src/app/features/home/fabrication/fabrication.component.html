@@ -1,0 +1,158 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="fabrication-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our services
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Fabrication
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<section
+  id="fabrication"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-14 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Photos -->
+      <div class="flex flex-col gap-6 lg:sticky lg:top-40 lg:col-span-5">
+        @for (p of photos; track p.src) {
+          <figure
+            class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-xl shadow-slate-900/10"
+          >
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl">
+              <img
+                [src]="p.src"
+                [alt]="p.alt"
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+            </div>
+          </figure>
+        }
+      </div>
+
+      <!-- Text cards -->
+      <div class="flex flex-col gap-6 lg:col-span-7">
+        @for (s of sections; track s.title; let i = $index) {
+          <article
+            class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-7 shadow-lg shadow-slate-900/5 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-8"
+          >
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-2 -top-4 font-['Zen_Antique_Soft',serif] text-8xl font-extrabold text-sky-100 transition duration-500 group-hover:text-sky-200"
+            >
+              0{{ i + 1 }}
+            </span>
+
+            <h2
+              class="relative font-['Zen_Antique_Soft',serif] text-2xl font-bold sm:text-3xl"
+            >
+              {{ s.title }}
+            </h2>
+            <div
+              class="relative mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+            ></div>
+
+            @for (para of s.paragraphs; track para) {
+              <p
+                class="relative mt-5 text-sm leading-relaxed text-slate-600 sm:text-base"
+              >
+                {{ para }}
+              </p>
+            }
+
+            @if (s.tags && s.tagsLabel) {
+              <p
+                class="relative mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#006ebc]"
+              >
+                {{ s.tagsLabel }}
+              </p>
+              <ul class="relative mt-3 flex flex-wrap gap-2">
+                @for (t of s.tags; track t) {
+                  <li
+                    class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0e2a47] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:text-[#006ebc]"
+                  >
+                    {{ t }}
+                  </li>
+                }
+              </ul>
+            }
+          </article>
+        }
+      </div>
+    </div>
+
+    <!-- Process -->
+    <div class="mt-20">
+      <div class="reveal mb-8 flex flex-col items-center gap-3 text-center">
+        <h2 class="font-['Zen_Antique_Soft',serif] text-3xl font-bold">
+          Our fabrication
+          <span
+            class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent"
+          >
+            process
+          </span>
+        </h2>
+        <div
+          class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+      </div>
+
+      <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        @for (st of steps; track st; let i = $index) {
+          <li
+            class="reveal group relative flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-md shadow-slate-900/5 transition duration-300 hover:-translate-y-1 hover:border-sky-300"
+            [style.animationDelay.ms]="i * 80"
+          >
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-sm font-extrabold text-white shadow-lg shadow-sky-900/20"
+            >
+              {{ i + 1 }}
+            </span>
+            <span class="text-sm font-bold uppercase tracking-wider">{{
+              st
+            }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,144 @@
+<section
+  id="why-choose-us"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] py-20 text-white"
+>
+  <!-- Ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/15 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Heading -->
+    <div class="reveal mb-14 flex flex-col items-start gap-4">
+      <span
+        class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+      >
+        NDE Steel Structures Ltd.
+      </span>
+      <h2
+        class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl"
+      >
+        Why
+        <span
+          class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+        >
+          Choose Us?
+        </span>
+      </h2>
+      <div
+        class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+      ></div>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-12">
+      <!-- Left column -->
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <!-- Projects card -->
+        <article
+          class="reveal group overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:border-sky-300/40"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <img
+              [src]="projects.image"
+              [alt]="projects.imageAlt"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#0b2038] via-[#0b2038]/20 to-transparent"
+            ></div>
+            <div class="absolute bottom-4 left-5 flex items-baseline gap-2">
+              <span
+                class="text-5xl font-extrabold tracking-tight text-white drop-shadow"
+                >{{ projects.count }}</span
+              >
+              <span
+                class="text-sm font-semibold uppercase tracking-widest text-sky-200"
+                >{{ projects.title }}</span
+              >
+            </div>
+          </div>
+          <div class="p-6">
+            <p
+              class="border-l-2 border-sky-400/70 pl-4 text-sm leading-relaxed text-slate-300"
+            >
+              {{ projects.text }}
+            </p>
+          </div>
+        </article>
+
+        <!-- One-stop card -->
+        <article
+          class="reveal rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/[0.03] p-7 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:border-amber-200/40"
+        >
+          <div
+            class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 shadow-lg shadow-sky-900/40"
+          >
+            <svg
+              class="h-6 w-6 text-white"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"
+              />
+            </svg>
+          </div>
+          <h3
+            class="font-['Zen_Antique_Soft',serif] text-2xl font-bold leading-snug"
+          >
+            {{ oneStop.title }}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300">
+            {{ oneStop.text }}
+          </p>
+        </article>
+      </div>
+
+      <!-- Right column -->
+      <article
+        class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-2xl shadow-black/30 backdrop-blur-md transition duration-500 hover:border-sky-300/40 lg:col-span-7"
+      >
+        <div class="relative flex-1 overflow-hidden">
+          <img
+            [src]="tower.image"
+            [alt]="tower.imageAlt"
+            loading="lazy"
+            class="h-full min-h-[260px] w-full object-cover transition duration-700 group-hover:scale-105"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-[#0b2038] via-transparent to-transparent"
+          ></div>
+          <span
+            class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-black/50 px-3 py-1 text-[11px] font-medium uppercase tracking-widest backdrop-blur"
+          >
+            <span
+              class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"
+            ></span>
+            New factory
+          </span>
+        </div>
+        <div class="p-7 sm:p-8">
+          <h3
+            class="font-['Zen_Antique_Soft',serif] text-2xl font-bold sm:text-3xl"
+          >
+            {{ tower.title }}
+          </h3>
+          <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+            {{ tower.text }}
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

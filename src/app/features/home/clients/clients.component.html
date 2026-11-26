@@ -1,0 +1,63 @@
+<section
+  id="clients"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 py-20 text-[#0e2a47]"
+>
+  <!-- Soft ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -left-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"></div>
+    <div class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Heading -->
+    <div class="reveal mb-12 flex flex-col items-center gap-4 text-center">
+      <span
+        class="rounded-full border border-[#0e2a47]/15 bg-[#0e2a47]/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#006ebc]"
+      >
+        Trusted by industry leaders
+      </span>
+      <h2 class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl">
+        Our
+        <span class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent">
+          Valued Clients
+        </span>
+      </h2>
+      <div class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"></div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee-mask overflow-hidden whitespace-nowrap py-4">
+    <div
+      class="flex w-max animate-[marquee_60s_linear_infinite] motion-reduce:animate-none hover:[animation-play-state:paused]"
+    >
+      @for (copy of copies; track copy) {
+        <ul class="flex shrink-0 items-stretch gap-6 pr-6" [attr.aria-hidden]="copy === 1">
+          @for (c of clients; track c.name) {
+            <li>
+              <figure
+                class="group flex w-52 flex-col items-center gap-4 rounded-3xl border border-slate-200/80 bg-white/80 p-6 shadow-lg shadow-slate-900/5 backdrop-blur transition duration-300 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10"
+              >
+                <div
+                  class="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-inner ring-4 ring-slate-100 transition duration-300 group-hover:ring-sky-200"
+                >
+                  <img
+                    [src]="c.logo"
+                    [alt]="c.name"
+                    loading="lazy"
+                    class="h-full w-full rounded-full object-contain"
+                  />
+                </div>
+                <figcaption
+                  class="min-h-[2.5rem] whitespace-normal text-center text-sm font-bold leading-snug text-[#0e2a47]"
+                >
+                  {{ c.name }}
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  </div>
+</section>

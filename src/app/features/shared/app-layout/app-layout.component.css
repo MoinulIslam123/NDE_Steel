@@ -1,0 +1,16 @@
+/* Desktop */
+.main-content {
+  padding-top: 30px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: px;
+  }
+}
+
+/* Fix anchor scroll hiding behind navbar */
+html {
+  scroll-padding-top: 120px;
+}

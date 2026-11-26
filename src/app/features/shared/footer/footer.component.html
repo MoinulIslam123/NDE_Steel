@@ -1,0 +1,60 @@
+<footer
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0e2a47] to-[#081827] text-white"
+>
+  <!-- Glowing top line -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
+  ></div>
+
+  <div
+    class="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 py-6 text-center md:flex-row md:justify-between md:text-left lg:px-10"
+  >
+    <!-- Copyright -->
+    <p
+      class="font-['Zen_Antique_Soft',serif] text-xs font-bold tracking-wide text-slate-200 sm:text-sm"
+    >
+      &copy; {{ year }} <span class="text-sky-300">{{ teamName }}</span>
+    </p>
+
+    <!-- Quick contacts -->
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300"
+    >
+      @for (p of phones; track p.label) {
+        <li>
+          <a
+            [attr.href]="'tel:' + p.number"
+            class="inline-flex items-center gap-2 transition duration-300 hover:text-white"
+          >
+            <span class="text-amber-300">◆</span>
+            {{ p.label }}: {{ p.number }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Back to top -->
+    <button
+      type="button"
+      (click)="scrollToTop()"
+      aria-label="Back to top"
+      class="group inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-sky-300/50 hover:bg-white/10"
+    >
+      <svg
+        class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
+  </div>
+</footer>

@@ -1,0 +1,70 @@
+<section
+  id="products"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 py-20 text-[#0e2a47]"
+>
+  <!-- Soft ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Heading + intro -->
+    <div
+      class="reveal mx-auto mb-14 flex max-w-3xl flex-col items-center gap-4 text-center"
+    >
+      <span
+        class="rounded-full border border-[#0e2a47]/15 bg-[#0e2a47]/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-[#006ebc]"
+      >
+        What we build
+      </span>
+      <h2
+        class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl"
+      >
+        Steel Structure
+        <span
+          class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent"
+        >
+          Products
+        </span>
+      </h2>
+      <div
+        class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+      ></div>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        {{ intro }}
+      </p>
+    </div>
+
+    <!-- Product cards -->
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (p of products; track p.title) {
+        <article
+          class="reveal group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/5 transition duration-500 hover:-translate-y-1.5 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/15"
+        >
+          <div class="relative aspect-[4/3] overflow-hidden">
+            <img
+              [src]="p.image"
+              [alt]="p.alt"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#0b2038]/80 via-[#0b2038]/10 to-transparent opacity-80 transition duration-500 group-hover:opacity-100"
+            ></div>
+            <h3
+              class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-5 font-['Zen_Antique_Soft',serif] text-xl font-bold text-white"
+            >
+              {{ p.title }}
+            </h3>
+          </div>
+        </article>
+      }
+    </div>
+  </div>        
+</section>
+ 

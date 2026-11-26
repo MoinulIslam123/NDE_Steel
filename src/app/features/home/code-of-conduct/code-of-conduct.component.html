@@ -1,0 +1,100 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="aboutnde"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      NDE Steel Structures Ltd.
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Code of
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Conduct
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= PDF VIEWER ================= -->
+<section
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-5 pt-6 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Actions -->
+    <div class="reveal mb-4 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-sm text-slate-600">QM - 01.1 Code of Conduct</p>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          [href]="pdfPath"
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#0e2a47] transition duration-300 hover:border-sky-300 hover:text-[#006ebc]"
+        >
+          Open in new tab
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          [href]="pdfPath"
+          [attr.download]="downloadName"
+          class="group relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-sky-500 to-blue-600 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition duration-300 hover:from-sky-400 hover:to-blue-500 hover:shadow-lg hover:shadow-sky-500/30"
+        >
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-white/30 blur-md transition-all duration-700 group-hover:left-[150%]"
+          ></span>
+          <span class="relative">Download PDF</span>
+          <span class="relative" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Frame -->
+    <div
+      class="reveal overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-2 shadow-2xl shadow-slate-900/10 sm:p-3"
+    >
+      <iframe
+        [src]="pdfUrl"
+        title="Code of Conduct - NDE Steel Structures Ltd."
+        class="h-[90vh] min-h-[650px] w-full rounded-2xl border-0 bg-slate-100"
+      ></iframe>
+    </div>
+
+    <p class="mt-4 text-center text-xs text-slate-500">
+      Can't see the document? Use
+      <span class="font-semibold">Open in new tab</span> or
+      <span class="font-semibold">Download PDF</span> above.
+    </p>
+  </div>
+</section>

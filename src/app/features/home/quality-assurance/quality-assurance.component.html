@@ -1,0 +1,356 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="quality-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our factory
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Quality Assurance /
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Quality Control
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<section
+  id="quality-assurance"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-16 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl space-y-24 px-6 lg:px-10">
+    <!-- ===== Statement ===== -->
+    <div class="space-y-10">
+      <div data-reveal class="max-w-3xl">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.2em] text-[#006ebc]"
+        >
+          Our hallmark
+        </p>
+        <h2
+          class="mt-3 font-['Zen_Antique_Soft',serif] text-4xl font-bold leading-tight sm:text-5xl"
+        >
+          We stand strongly on
+          <span
+            class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent"
+          >
+            quality
+          </span>
+        </h2>
+        <div
+          class="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+      </div>
+
+      <div
+        data-reveal
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2038] via-[#0e2a47] to-[#0a1b30] p-8 text-white shadow-2xl shadow-slate-900/25 sm:p-12"
+      >
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sky-500/25 blur-[90px]"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-amber-400/10 blur-[90px]"
+        ></div>
+        <span
+          class="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent"
+        ></span>
+
+        <!-- Intro paragraph (large) -->
+        <div class="relative flex gap-5">
+          <span
+            class="hidden w-1 shrink-0 rounded-full bg-gradient-to-b from-sky-400 to-amber-300 sm:block"
+          ></span>
+          <p
+            class="font-['Zen_Antique_Soft',serif] text-xl font-bold leading-relaxed text-white sm:text-2xl"
+          >
+            {{ paragraphs[0] }}
+          </p>
+        </div>
+
+        <!-- Two columns -->
+        <div
+          class="relative mt-8 grid gap-8 border-t border-white/10 pt-8 md:grid-cols-2 md:gap-12"
+        >
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            {{ paragraphs[1] }}
+          </p>
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            {{ paragraphs[2] }}
+          </p>
+        </div>
+
+        <!-- Key terms -->
+        <ul class="relative mt-8 flex flex-wrap gap-2.5">
+          @for (t of terms; track t) {
+            <li
+              class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-200 backdrop-blur"
+            >
+              <span class="mr-1.5 text-amber-300">◆</span>{{ t }}
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== Imported materials ===== -->
+    <div class="grid gap-6 lg:grid-cols-2">
+      <article
+        data-reveal
+        class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-8 shadow-lg shadow-slate-900/5 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-10"
+      >
+        <div
+          class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 shadow-lg shadow-sky-900/20"
+        >
+          <svg
+            class="h-6 w-6 text-white"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"
+            />
+          </svg>
+        </div>
+        <h3 class="font-['Zen_Antique_Soft',serif] text-2xl font-bold">
+          Materials imported from
+        </h3>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          @for (c of countries; track c) {
+            <li
+              class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0e2a47] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:text-[#006ebc]"
+            >
+              {{ c }}
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article
+        data-reveal
+        [style.transitionDelay.ms]="120"
+        class="group relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 p-8 shadow-lg shadow-slate-900/5 backdrop-blur transition duration-500 hover:-translate-y-1 hover:border-amber-300 hover:shadow-xl hover:shadow-amber-900/10 sm:p-10"
+      >
+        <div
+          class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 shadow-lg shadow-amber-900/20"
+        >
+          <svg
+            class="h-6 w-6 text-white"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 12l2 2 4-4M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"
+            />
+          </svg>
+        </div>
+        <h3 class="font-['Zen_Antique_Soft',serif] text-2xl font-bold">
+          Items from time tested suppliers
+        </h3>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          @for (i of items; track i) {
+            <li
+              class="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0e2a47] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-sky-300 hover:text-[#006ebc]"
+            >
+              {{ i }}
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+
+    <!-- ===== Gallery ===== -->
+    <div>
+      <div data-reveal class="mb-8 flex flex-col items-start gap-3">
+        <h2
+          class="font-['Zen_Antique_Soft',serif] text-3xl font-bold sm:text-4xl"
+        >
+          Quality control
+          <span
+            class="animate-gradient bg-gradient-to-r from-[#006ebc] via-[#0e2a47] to-amber-500 bg-clip-text text-transparent"
+          >
+            in action
+          </span>
+        </h2>
+        <div
+          class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-500 to-amber-400"
+        ></div>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        @for (p of photos; track p.src; let i = $index) {
+          <button
+            type="button"
+            data-reveal
+            [style.transitionDelay.ms]="(i % 3) * 100"
+            (click)="openPreview(p)"
+            class="group relative block h-80 w-full cursor-zoom-in overflow-hidden rounded-3xl border border-slate-200/80 bg-[#0b2038] text-left shadow-xl shadow-slate-900/10 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-sky-900/20"
+            [attr.aria-label]="'View ' + p.caption"
+          >
+            <!-- blurred backdrop fills the frame -->
+            <img
+              [src]="p.src"
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-[#0b2038]/10 via-transparent to-[#0b2038]/80"
+            ></div>
+
+            <!-- sharp image -->
+            <img
+              [src]="p.src"
+              [alt]="p.alt"
+              loading="lazy"
+              class="absolute inset-x-0 top-6 m-auto h-[68%] w-auto max-w-[85%] rounded-xl object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20 transition duration-700 group-hover:scale-105"
+            />
+
+            <!-- number -->
+            <span
+              class="absolute right-4 top-4 font-['Zen_Antique_Soft',serif] text-2xl font-extrabold text-white/70"
+              aria-hidden="true"
+            >
+              0{{ i + 1 }}
+            </span>
+
+            <!-- caption bar -->
+            <span
+              class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-white/10 bg-[#0b2038]/70 px-5 py-4 backdrop-blur-md"
+            >
+              <span
+                class="font-['Zen_Antique_Soft',serif] text-base font-bold text-white"
+                >{{ p.caption }}</span
+              >
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-sm text-white transition duration-300 group-hover:translate-x-1 group-hover:bg-amber-400 group-hover:text-[#0b2038]"
+                aria-hidden="true"
+                >↗</span
+              >
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- ===== Closing line ===== -->
+    <div
+      data-reveal
+      class="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white/80 px-8 py-12 text-center shadow-lg shadow-slate-900/5 backdrop-blur sm:px-14"
+    >
+      <span
+        class="absolute inset-x-16 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+      ></span>
+      <p
+        class="text-xs font-semibold uppercase tracking-[0.2em] text-[#006ebc]"
+      >
+        NDESSL quality
+      </p>
+      <p
+        class="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base"
+      >
+        {{ paragraphs[3] }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHOTO VIEWER ================= -->
+@if (preview(); as p) {
+  <div
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-[#060f1c]/90 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="p.caption"
+    (click)="closePreview()"
+  >
+    <button
+      type="button"
+      (click)="closePreview()"
+      aria-label="Close"
+      class="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+    >
+      <svg
+        class="h-5 w-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 6l12 12M18 6L6 18"
+        />
+      </svg>
+    </button>
+
+    <figure
+      class="max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="flex max-h-[60vh] items-center justify-center bg-slate-100 p-4"
+      >
+        <img
+          [src]="p.src"
+          [alt]="p.alt"
+          class="max-h-[56vh] w-auto object-contain"
+        />
+      </div>
+      <figcaption class="p-6">
+        <h3
+          class="font-['Zen_Antique_Soft',serif] text-xl font-bold text-[#0e2a47]"
+        >
+          {{ p.caption }}
+        </h3>
+      </figcaption>
+    </figure>
+  </div>
+}

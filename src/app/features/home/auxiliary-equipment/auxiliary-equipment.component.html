@@ -1,0 +1,117 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="auxiliary-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our factory
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Auxiliary
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Equipment
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= MACHINES ================= -->
+<section
+  id="auxiliary-equipment"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-16 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      @for (m of machines; track m.title; let i = $index) {
+        <article
+          data-reveal
+          [style.transitionDelay.ms]="(i % 4) * 80"
+          class="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-lg shadow-slate-900/5 transition duration-500 hover:-translate-y-2 hover:border-sky-300 hover:shadow-2xl hover:shadow-sky-900/20"
+        >
+          <!-- Image area -->
+          <div class="relative h-60 w-full overflow-hidden bg-[#0b2038]">
+            <!-- blurred backdrop fills the frame -->
+            <img
+              [src]="m.image"
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-b from-[#0b2038]/10 via-transparent to-[#0b2038]/70"
+            ></div>
+
+            <!-- sharp image -->
+            <img
+              [src]="m.image"
+              [alt]="m.title"
+              loading="lazy"
+              class="absolute inset-0 m-auto h-[78%] w-auto max-w-[85%] rounded-xl object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20 transition duration-700 group-hover:scale-110"
+            />
+
+            <!-- number -->
+            <span
+              class="absolute right-4 top-4 font-['Zen_Antique_Soft',serif] text-2xl font-extrabold text-white/70"
+              aria-hidden="true"
+            >
+              {{ i + 1 < 10 ? "0" + (i + 1) : i + 1 }}
+            </span>
+          </div>
+
+          <!-- Text -->
+          <div
+            class="relative flex flex-1 flex-col items-center px-6 pb-7 pt-6 text-center"
+          >
+            <span
+              class="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+            ></span>
+            <h3
+              class="font-['Zen_Antique_Soft',serif] text-xl font-bold leading-snug"
+            >
+              {{ m.title }}
+            </h3>
+
+            @if (m.capacity) {
+              <p
+                class="mt-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#006ebc]"
+              >
+                <span class="text-amber-500">◆</span>
+                Capacity {{ m.capacity }}
+              </p>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

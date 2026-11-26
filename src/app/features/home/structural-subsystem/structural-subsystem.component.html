@@ -1,0 +1,171 @@
+<!-- ================= HEADER BAND ================= -->
+<section
+  id="subsystem-header"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] pb-10 pt-24 text-white"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[120px]"
+    ></div>
+    <div
+      class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div
+    class="reveal mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-6 text-center lg:px-10"
+  >
+    <span
+      class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+    >
+      Our products
+    </span>
+    <h1
+      class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+    >
+      Structural
+      <span
+        class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent"
+      >
+        Sub-System
+      </span>
+    </h1>
+    <div
+      class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"
+    ></div>
+  </div>
+</section>
+
+<!-- ================= ITEMS ================= -->
+<section
+  id="structural-subsystem"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-slate-100 via-white to-slate-50 pb-24 pt-16 text-[#0e2a47]"
+>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky-300/25 blur-[110px]"
+    ></div>
+    <div
+      class="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-200/30 blur-[110px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <div class="flex flex-wrap justify-center gap-8">
+      @for (a of items; track a.title; let i = $index) {
+        <button
+          type="button"
+          data-reveal
+          [style.transitionDelay.ms]="(i % 4) * 80"
+          (click)="openPreview(a)"
+          class="group relative block w-full cursor-zoom-in overflow-hidden rounded-3xl border border-slate-200/80 bg-white text-left shadow-lg shadow-slate-900/5 transition duration-500 hover:-translate-y-2 hover:border-sky-300 hover:shadow-2xl hover:shadow-sky-900/20 sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)]"
+          [attr.aria-label]="'View ' + a.title"
+        >
+          <!-- Image area -->
+          <span class="relative block h-60 w-full overflow-hidden bg-[#0b2038]">
+            <!-- blurred backdrop fills the frame -->
+            <img
+              [src]="a.image"
+              alt=""
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+            />
+            <span
+              class="absolute inset-0 bg-gradient-to-b from-[#0b2038]/10 via-transparent to-[#0b2038]/70"
+            ></span>
+
+            <!-- sharp image -->
+            <img
+              [src]="a.image"
+              [alt]="a.title"
+              loading="lazy"
+              class="absolute inset-0 m-auto h-[78%] w-auto max-w-[85%] rounded-xl object-contain shadow-2xl shadow-black/50 ring-1 ring-white/20 transition duration-700 group-hover:scale-110"
+            />
+
+            <!-- number -->
+            <span
+              class="absolute right-4 top-4 font-['Zen_Antique_Soft',serif] text-2xl font-extrabold text-white/70"
+              aria-hidden="true"
+            >
+              {{ i + 1 < 10 ? "0" + (i + 1) : i + 1 }}
+            </span>
+
+            <!-- hover hint -->
+            <span
+              class="absolute inset-x-0 bottom-4 mx-auto inline-flex w-fit translate-y-2 items-center gap-2 rounded-full bg-white/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#0e2a47] opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+            >
+              View photo
+              <span aria-hidden="true">↗</span>
+            </span>
+          </span>
+
+          <!-- Title -->
+          <span class="relative block px-6 pb-6 pt-5 text-center">
+            <span
+              class="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent"
+            ></span>
+            <span
+              class="font-['Zen_Antique_Soft',serif] text-xl font-bold leading-snug"
+              >{{ a.title }}</span
+            >
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ================= PHOTO VIEWER ================= -->
+@if (preview(); as p) {
+  <div
+    class="fixed inset-0 z-[60] flex items-center justify-center bg-[#060f1c]/90 p-4 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="p.title"
+    (click)="closePreview()"
+  >
+    <button
+      type="button"
+      (click)="closePreview()"
+      aria-label="Close"
+      class="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+    >
+      <svg
+        class="h-5 w-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 6l12 12M18 6L6 18"
+        />
+      </svg>
+    </button>
+
+    <figure
+      class="max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="flex max-h-[60vh] items-center justify-center bg-slate-100 p-4"
+      >
+        <img
+          [src]="p.image"
+          [alt]="p.title"
+          class="max-h-[56vh] w-auto object-contain"
+        />
+      </div>
+      <figcaption class="p-6">
+        <h3
+          class="font-['Zen_Antique_Soft',serif] text-xl font-bold text-[#0e2a47]"
+        >
+          {{ p.title }}
+        </h3>
+      </figcaption>
+    </figure>
+  </div>
+}

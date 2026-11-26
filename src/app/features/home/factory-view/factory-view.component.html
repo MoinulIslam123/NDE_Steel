@@ -1,0 +1,54 @@
+<section
+  id="FactoryView"
+  class="relative isolate overflow-hidden bg-gradient-to-b from-[#0b2038] via-[#0e2a47] to-[#0a1b30] py-20 text-white"
+>
+  <!-- Ambient glows -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    <div class="absolute -left-32 top-0 h-96 w-96 rounded-full bg-sky-500/15 blur-[120px]"></div>
+    <div class="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-amber-400/10 blur-[120px]"></div>
+  </div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 lg:px-10">
+    <!-- Heading -->
+    <div class="reveal mb-14 flex flex-col items-start gap-4">
+      <span
+        class="rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sky-200 backdrop-blur"
+      >
+        Inside NDESSL
+      </span>
+      <h2 class="font-['Zen_Antique_Soft',serif] text-4xl font-bold tracking-tight sm:text-5xl">
+        Factory
+        <span class="animate-gradient bg-gradient-to-r from-sky-300 via-white to-amber-200 bg-clip-text text-transparent">
+          View
+        </span>
+      </h2>
+      <div class="h-1 w-20 rounded-full bg-gradient-to-r from-sky-400 to-amber-300"></div>
+    </div>
+
+    <!-- Videos -->
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      @for (v of videos; track v.src) {
+        <article
+          class="reveal group relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/30 backdrop-blur-md transition duration-500 hover:-translate-y-1 hover:border-sky-300/40"
+        >
+          <video
+            class="aspect-video w-full rounded-2xl bg-black object-cover"
+            controls
+            autoplay
+            loop
+            [muted]="true"
+            playsinline
+            preload="metadata"
+          >
+            <source [src]="v.src" type="video/mp4" />
+          </video>
+
+          <div class="flex items-center gap-2 px-3 pb-2 pt-3">
+            <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+            <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-200">{{ v.title }}</h3>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
