@@ -1,5 +1,12 @@
-import { CommonModule } from '@angular/common';
-import { Component, AfterViewInit } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 
 @Component({
   selector: 'app-about-us',
@@ -8,48 +15,68 @@ import { Component, AfterViewInit } from '@angular/core';
   templateUrl: './about-us.component.html',
   styleUrl: './about-us.component.css',
 })
-export class AboutUsComponent implements AfterViewInit {
-  ngAfterViewInit() {
+export class AboutUsComponent implements AfterViewInit, OnDestroy {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly platformId = inject(PLATFORM_ID);
+  private observer?: IntersectionObserver;
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.initScrollReveal();
   }
 
-  initScrollReveal() {
-    const elements = document.querySelectorAll('.reveal');
+  ngOnDestroy(): void {
+    this.observer?.disconnect();
+  }
 
-    const observer = new IntersectionObserver(
+  initScrollReveal(): void {
+    if (!('IntersectionObserver' in window)) {
+      // very old browsers: show everything
+      this.host.nativeElement
+        .querySelectorAll('.reveal')
+        .forEach((el) => el.classList.add('active'));
+      return;
+    }
+
+    this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('active');
+            this.observer?.unobserve(entry.target);
           }
         });
       },
       { threshold: 0.15 },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    this.host.nativeElement
+      .querySelectorAll('.reveal')
+      .forEach((el) => this.observer!.observe(el));
   }
 
-  initCounters() {
-    const counters = document.querySelectorAll('.counter');
+  initCounters(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
 
-    counters.forEach((counter: any) => {
-      const target = +counter.getAttribute('data-target');
-      let count = 0;
+    this.host.nativeElement
+      .querySelectorAll<HTMLElement>('.counter')
+      .forEach((counter) => {
+        const target = Number(counter.getAttribute('data-target'));
+        let count = 0;
 
-      const update = () => {
-        const increment = target / 80;
+        const update = () => {
+          const increment = target / 80;
 
-        if (count < target) {
-          count += increment;
-          counter.innerText = Math.ceil(count);
-          requestAnimationFrame(update);
-        } else {
-          counter.innerText = target + '+';
-        }
-      };
+          if (count < target) {
+            count += increment;
+            counter.innerText = String(Math.ceil(count));
+            requestAnimationFrame(update);
+          } else {
+            counter.innerText = target + '+';
+          }
+        };
 
-      update();
-    });
+        update();
+      });
   }
 }
